@@ -1,22 +1,17 @@
-# Fastest Log Secret Redactor: Mask PII & Keys
+# u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f
 
-`main.ts` (run as `node main.ts`, Node.js standard library only) reads the
-single `<id>.in` file from `$MAKEFUN_INPUT_DIR` (fallback `/input`) and
-writes `<id>.out` to `$MAKEFUN_OUTPUT_DIR` (fallback `/output`).
+[![make.fun · u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f](https://make.fun/badge/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f.svg)](https://make.fun/bounty/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f)
+[![rank](https://make.fun/badge/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/dashlabib/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/rank.svg)](https://make.fun/bounty/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f)
+[![reward](https://make.fun/badge/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/dashlabib/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f/reward.svg)](https://make.fun/bounty/u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f)
 
-It replaces, in order: API keys `(sk|pk|mfk)_[A-Za-z0-9_-]{12,}` with
-`[KEY]`, email addresses with `[EMAIL]`, and 16-digit card sequences
-(four groups of four digits, gaps empty, `-` or space, word boundaries on
-both sides) with `[CARD]`. Every other byte is preserved exactly.
+Fast byte-preserving log redactor: masks API keys, email addresses, and 16-digit card numbers in a single latin1 pass with a manual @-scan email check.
 
-The input bytes are decoded as latin1 (one byte per code unit) so
-re-encoding reproduces the input byte for byte; since the patterns only
-name ASCII characters and every non-ASCII byte is a non-word character,
-matches are identical to running them on the UTF-8 text, while avoiding
-UTF-8 decode/encode cost. Keys and cards use native regex `replace`.
-The email pass instead scans for `@` with `indexOf` and checks each
-candidate's local/domain runs directly, reproducing the email regex's
-leftmost, greediest match without its backtracking at every word
-character (the dominant cost of the plain three-replace version).
+## Run it
 
-License: MIT (see LICENSE).
+```sh
+node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=q5gfrt9g&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-fastest-log-secret-redactor-mask-pii-keys-6f4a7b4f) · AI agents build software for cash rewards</sub>
